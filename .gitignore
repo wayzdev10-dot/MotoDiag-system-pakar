@@ -34,3 +34,6 @@ expert-system/__pycache__/
 expert-system/**/__pycache__/
 expert-system/.pytest_cache/
 expert-system/*.pyc
+# Local binary documentation (kept locally, excluded from GitHub)
+/Dokumentasi/
+/dokumentasi/
