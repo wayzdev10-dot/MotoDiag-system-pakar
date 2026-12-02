@@ -1,0 +1,425 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --color-navy: #14213D;
+    --color-navy-soft: #1E2E52;
+    --color-navy-deep: #0B1222;
+    --color-electric: #2563EB;
+    --color-electric-hover: #1D4ED8;
+    --color-canvas: #E9EFF8;
+    --color-surface: #FFFFFF;
+    --color-amber-warn: #F59E0B;
+    --color-danger-red: #DC2626;
+    --color-success-green: #16A34A;
+    --color-slate-muted: #52637A;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        background-color: #E7EEF8;
+        color: #0F1A30;
+        scroll-behavior: smooth;
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+        outline: 2px solid #2563EB;
+        outline-offset: 2px;
+    }
+}
+
+/* ==========================================================================
+   Premium Deep Glassmorphism Automotive Tech Surfaces
+   ========================================================================== */
+
+/* Rich atmospheric canvas behind frosted light glass panels */
+.motodiag-canvas {
+    background-color: #E6EDF8;
+    background-image:
+        radial-gradient(ellipse 68% 55% at 14% 4%, rgba(37, 99, 235, 0.16) 0%, transparent 62%),
+        radial-gradient(ellipse 58% 48% at 92% 12%, rgba(14, 165, 233, 0.15) 0%, transparent 58%),
+        radial-gradient(ellipse 60% 55% at 78% 88%, rgba(20, 33, 61, 0.14) 0%, transparent 64%),
+        radial-gradient(ellipse 50% 45% at 8% 85%, rgba(59, 130, 246, 0.11) 0%, transparent 60%),
+        linear-gradient(160deg, #E8EFFA 0%, #DFE8F6 50%, #E5ECF7 100%);
+    background-attachment: fixed;
+}
+
+/* Deep obsidian-navy atmospheric backdrop for Auth & Welcome */
+.motodiag-dark-canvas {
+    background-color: #09101E;
+    background-image:
+        radial-gradient(ellipse 70% 55% at 15% 10%, rgba(37, 99, 235, 0.34) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 88% 18%, rgba(14, 165, 233, 0.24) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 55% at 50% 95%, rgba(30, 58, 138, 0.35) 0%, transparent 65%),
+        linear-gradient(165deg, #09101E 0%, #101C34 48%, #0C162B 100%);
+    background-attachment: fixed;
+}
+
+/* Subtle engineering grid overlay for hero / dark surfaces */
+.motodiag-tech-grid {
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+/* Deep Obsidian-Navy Glass Sidebar */
+.glass-sidebar {
+    background: linear-gradient(
+        180deg,
+        rgba(10, 17, 34, 0.96) 0%,
+        rgba(18, 31, 58, 0.94) 52%,
+        rgba(11, 20, 40, 0.98) 100%
+    );
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-right: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow:
+        6px 0 36px -8px rgba(8, 15, 32, 0.45),
+        inset -1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.nav-item-active {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.95) 0%, rgba(29, 78, 216, 0.88) 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    box-shadow:
+        0 8px 20px -6px rgba(37, 99, 235, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.nav-item-idle {
+    color: #CBD5E1;
+    border: 1px solid transparent;
+}
+
+.nav-item-idle:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+}
+
+/* Frosted Translucent Topbar */
+.glass-topbar {
+    background: linear-gradient(
+        90deg,
+        rgba(241, 246, 254, 0.74) 0%,
+        rgba(234, 241, 252, 0.68) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+        0 6px 24px -10px rgba(15, 26, 48, 0.14),
+        0 1px 0 rgba(20, 33, 61, 0.06);
+}
+
+/* Premium Light Frosted Glass Card (used across forms, lists, KPI cards) */
+.md-card {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(245, 249, 255, 0.62) 100%
+    );
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    box-shadow:
+        0 14px 34px -14px rgba(15, 26, 48, 0.18),
+        0 2px 8px -2px rgba(15, 26, 48, 0.06),
+        0 0 0 1px rgba(20, 33, 61, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.md-card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgba(147, 197, 253, 0.7);
+    box-shadow:
+        0 20px 42px -14px rgba(20, 33, 61, 0.24),
+        0 4px 12px -2px rgba(37, 99, 235, 0.12),
+        0 0 0 1px rgba(37, 99, 235, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Deep Frosted Glass Panel (Auth modals & highlight panels) */
+.glass-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(241, 246, 255, 0.72) 100%
+    );
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 24px 54px -16px rgba(8, 15, 34, 0.38),
+        0 0 0 1px rgba(255, 255, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Dark Frosted Glass Surface for Guest/Auth on dark canvas */
+.glass-auth-dark {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 33, 61, 0.72) 0%,
+        rgba(13, 23, 45, 0.82) 100%
+    );
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+        0 28px 64px -16px rgba(3, 7, 18, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Deep Carbon-Navy Glass Hero Panels (Dashboard, Diagnosis Wizard, Oil Monitor) */
+.glass-dark-panel {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 65% 80% at 95% -10%, rgba(37, 99, 235, 0.36) 0%, transparent 62%),
+        radial-gradient(ellipse 50% 70% at 5% 110%, rgba(14, 165, 233, 0.22) 0%, transparent 60%),
+        linear-gradient(135deg, rgba(11, 20, 40, 0.96) 0%, rgba(20, 35, 68, 0.93) 55%, rgba(15, 26, 52, 0.97) 100%);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow:
+        0 22px 48px -16px rgba(10, 18, 38, 0.56),
+        0 4px 12px -4px rgba(10, 18, 38, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Deep Glass Inner Sub-tile */
+.glass-subtile {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Dimensional Buttons */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.15rem;
+    border-radius: 11px;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    box-shadow:
+        0 8px 20px -6px rgba(37, 99, 235, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    transition: transform 160ms ease, box-shadow 180ms ease, filter 180ms ease;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow:
+        0 12px 26px -6px rgba(37, 99, 235, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #14213D;
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 11px;
+    box-shadow:
+        0 3px 10px -4px rgba(15, 26, 48, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 11px;
+    border: 1px solid rgba(252, 165, 165, 0.3);
+    box-shadow:
+        0 8px 18px -6px rgba(220, 38, 38, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: filter 180ms ease, transform 160ms ease;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+/* Crisp Frosted Inputs */
+.md-input {
+    width: 100%;
+    border-radius: 11px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background-color: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(8px);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #0F1A30;
+    box-shadow: inset 0 1px 2px rgba(15, 26, 48, 0.04);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.md-input:focus {
+    outline: none;
+    background-color: #FFFFFF;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18), 0 2px 8px -2px rgba(37, 99, 235, 0.12);
+}
+
+/* Realistic Recessed Motorcycle Odometer Drum Cells */
+.odo-bezel {
+    background: linear-gradient(180deg, #070C18 0%, #0D1629 100%);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.odo-drum {
+    background: linear-gradient(
+        180deg,
+        #050914 0%,
+        #121F3B 22%,
+        #1B2D52 48%,
+        #172747 52%,
+        #0D1830 78%,
+        #050914 100%
+    );
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+        inset 0 6px 8px -4px rgba(0, 0, 0, 0.9),
+        inset 0 -6px 8px -4px rgba(0, 0, 0, 0.9);
+}
+
+.odo-drum-accent {
+    background: linear-gradient(
+        180deg,
+        #0B214E 0%,
+        #1D4ED8 24%,
+        #2563EB 48%,
+        #1E40AF 52%,
+        #172E6E 78%,
+        #091736 100%
+    );
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    box-shadow:
+        inset 0 6px 8px -4px rgba(0, 0, 0, 0.75),
+        inset 0 -6px 8px -4px rgba(0, 0, 0, 0.75),
+        0 0 14px -4px rgba(37, 99, 235, 0.65);
+}
+
+.odo-drum-warn {
+    background: linear-gradient(
+        180deg,
+        #431407 0%,
+        #C2410C 24%,
+        #EA580C 48%,
+        #C2410C 52%,
+        #7C2D12 78%,
+        #3B1106 100%
+    );
+    border: 1px solid rgba(251, 146, 60, 0.55);
+    box-shadow:
+        inset 0 6px 8px -4px rgba(0, 0, 0, 0.75),
+        inset 0 -6px 8px -4px rgba(0, 0, 0, 0.75),
+        0 0 14px -4px rgba(234, 88, 12, 0.65);
+}
+
+/* Motorcycle Dual-Gear Loading Animations */
+@keyframes gear-spin-cw {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gear-spin-ccw {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes gear-indeterminate {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(220%);
+    }
+}
+
+.gear-spin-cw {
+    animation: gear-spin-cw 2.8s linear infinite;
+}
+
+.gear-spin-ccw {
+    animation: gear-spin-ccw 1.75s linear infinite;
+}
+
+.gear-progress-bar {
+    animation: gear-indeterminate 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
