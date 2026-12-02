@@ -41,11 +41,10 @@ Aplikasi web **Sistem Pakar Diagnosis Awal & Monitoring Perawatan Sepeda Motor**
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Panduan deployment produksi (Nginx, PHP-FPM, Uvicorn, Scheduler, Backup).
 - [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — Spesifikasi REST API Laravel `/api/v1/*` & Python internal `/infer`.
 - [DATABASE_DOCUMENTATION.md](DATABASE_DOCUMENTATION.md) — Dokumentasi 13 tabel ERD, relasi, indeks, dan constraint.
-- [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md), [DECISIONS.md](DECISIONS.md), [IMPLEMENTATION_LOG.md](IMPLEMENTATION_LOG.md) — Catatan arsitektur & jejak eksekusi bertahap.
 
 ---
 
 ## Known Limitations (Batasan MVP)
-1. **Data Seeder Awal Bersifat Simulasi:** Seluruh gejala, kerusakan, dan aturan awal dari `SimulationKnowledgeBaseSeeder` ditandai `is_simulation = true` dan ` `. Wajib diganti/divalidasi oleh mekanik atau pakar sebelum digunakan untuk pengguna publik.
+1. **Validasi Knowledge Base Pakar:** Seluruh gejala, kerusakan, dan aturan awal dari `SimulationKnowledgeBaseSeeder` disediakan sebagai data awal pengembangan dan wajib divalidasi oleh mekanik/pakar sebelum digunakan secara luas untuk publik.
 2. **Tanpa AI Generatif, OCR, GPS, atau IoT/OBD:** Sesuai `ADR-005` dan `ADR-006`, foto odometer hanya bukti dokumentasi dan angka kilometer dikonfirmasi manual oleh pengguna.
 3. **Kanal Notifikasi MVP:** Pengingat ditampilkan langsung di dalam aplikasi (Dashboard, badge header, dan halaman Reminder). Integrasi email/WhatsApp/push notification dapat ditambahkan pada iterasi berikutnya melalui Queue.
